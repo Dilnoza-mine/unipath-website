@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UniPath — Find Your Future University</title>
+<meta name="description" content="Explore top universities worldwide. Find admission requirements, exam scores, documents and tips for the world's leading institutions." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">U</span> UniPath</a>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="universities.html">Universities</a>
+      <a href="compare.html">Compare</a>
+      <a href="profile.html">Profile</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <h1>UNIVERSITIES <span class="script">find your future</span></h1>
+    <p>Choosing the right university is one of the most important decisions in a student's life. UniPath brings clear, reliable, and up-to-date information about the world's top institutions — all in one place.</p>
+    <div>
+      <a href="universities.html" class="btn btn-primary">Explore Universities</a>
+      <a href="about.html" class="btn btn-outline">About the Project</a>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">Why UniPath?</h2>
+  <p class="section-sub">Everything you need to plan your university journey, in one place.</p>
+  <div class="grid grid-3">
+    <div class="feature"><div class="icon">🔍</div><h3>Search Worldwide</h3><p>Discover top universities from across the globe with detailed info on each.</p></div>
+    <div class="feature"><div class="icon">📋</div><h3>Required Documents</h3><p>Know exactly which documents and forms you need for every application.</p></div>
+    <div class="feature"><div class="icon">📊</div><h3>Score Requirements</h3><p>SAT, ACT, IB, A-Levels, IELTS, TOEFL — all the targets you need to hit.</p></div>
+    <div class="feature"><div class="icon">🏆</div><h3>Achievements That Matter</h3><p>Learn what admissions officers really look for beyond grades.</p></div>
+    <div class="feature"><div class="icon">⚖️</div><h3>Compare Side-by-Side</h3><p>Compare universities directly to find your best fit.</p></div>
+    <div class="feature"><div class="icon">⭐</div><h3>Save Favorites</h3><p>Build your personal shortlist and track them in your profile.</p></div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <h2 class="section-title">Featured Universities</h2>
+    <p class="section-sub">A taste of the 30+ world-class institutions in our database.</p>
+    <div class="grid grid-3" id="featured"></div>
+    <div class="center mt-4"><a class="btn btn-primary" href="universities.html">See All Universities</a></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">The Process</h2>
+  <p class="section-sub">A simple roadmap to applying to top universities.</p>
+  <div class="grid grid-4">
+    <div class="feature"><div class="icon">1</div><h3>Research</h3><p>Understand programs, locations, and your own goals.</p></div>
+    <div class="feature"><div class="icon">2</div><h3>Plan</h3><p>Build a timeline, shortlist universities, prep tests.</p></div>
+    <div class="feature"><div class="icon">3</div><h3>Apply</h3><p>Submit documents, essays, and recommendations.</p></div>
+    <div class="feature"><div class="icon">4</div><h3>Decide</h3><p>Compare offers, finances, and pick your future.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <h4>UniPath</h4>
+      <p style="opacity:.85">An IB research project helping high-school students explore universities around the world and make informed decisions about their future.</p>
+    </div>
+    <div><h4>Explore</h4>
+      <p><a href="universities.html">Universities</a><br><a href="compare.html">Compare</a><br><a href="profile.html">Profile</a></p>
+    </div>
+    <div><h4>About</h4>
+      <p><a href="about.html">The Project</a><br><a href="about.html#methodology">Methodology</a><br><a href="about.html#contact">Contact</a></p>
+    </div>
+  </div>
+  <div class="copy">© 2026 UniPath · IB Research Project · Explore today, achieve tomorrow.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  const featured = UNIVERSITIES.slice(0,6).map(uniCard).join('');
+  document.getElementById('featured').innerHTML = featured;
+</script>
+</body>
+</html>

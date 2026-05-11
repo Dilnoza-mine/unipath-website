@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Universities — UniPath</title>
+<meta name="description" content="Browse 30+ top universities worldwide with admission details." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">U</span> UniPath</a>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="universities.html">Universities</a>
+      <a href="compare.html">Compare</a>
+      <a href="profile.html">Profile</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="detail-hero">
+  <div class="container">
+    <h1>Explore Universities</h1>
+    <p class="sub">Discover detailed admission requirements for 30 of the world's top institutions.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="filters">
+    <input id="search" placeholder="🔎 Search by name or city..." />
+    <select id="country">
+      <option value="">All countries</option>
+    </select>
+    <select id="sort">
+      <option value="rank">Sort by ranking</option>
+      <option value="name">Sort by name</option>
+      <option value="acc">Sort by acceptance</option>
+    </select>
+    <span style="color:var(--muted);font-size:.9rem" id="count"></span>
+  </div>
+
+  <div class="grid grid-3" id="grid"></div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div><h4>UniPath</h4><p style="opacity:.85">IB research project — explore universities worldwide.</p></div>
+    <div><h4>Explore</h4><p><a href="universities.html">Universities</a><br><a href="compare.html">Compare</a><br><a href="profile.html">Profile</a></p></div>
+    <div><h4>About</h4><p><a href="about.html">The Project</a></p></div>
+  </div>
+  <div class="copy">© 2026 UniPath · Explore today, achieve tomorrow.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  const countries = [...new Set(UNIVERSITIES.map(u=>u.country))].sort();
+  const csel = document.getElementById('country');
+  countries.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; csel.appendChild(o); });
+
+  function render(){
+    const q = document.getElementById('search').value.toLowerCase();
+    const country = document.getElementById('country').value;
+    const sort = document.getElementById('sort').value;
+    let list = UNIVERSITIES.filter(u =>
+      (!country || u.country===country) &&
+      (u.name.toLowerCase().includes(q) || u.city.toLowerCase().includes(q) || u.country.toLowerCase().includes(q))
+    );
+    if(sort==='rank') list.sort((a,b)=>a.ranking-b.ranking);
+    if(sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+    if(sort==='acc') list.sort((a,b)=>parseFloat(a.acceptance)-parseFloat(b.acceptance));
+    document.getElementById('grid').innerHTML = list.map(uniCard).join('') || '<p>No universities match your search.</p>';
+    document.getElementById('count').textContent = list.length + ' results';
+  }
+  ['search','country','sort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+  render();
+</script>
+</body>
+</html>

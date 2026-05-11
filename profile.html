@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Profile — UniPath</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">U</span> UniPath</a>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="universities.html">Universities</a>
+      <a href="compare.html">Compare</a>
+      <a href="profile.html">Profile</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="detail-hero">
+  <div class="container">
+    <h1>My Profile</h1>
+    <p class="sub">Track your goals and your shortlist of dream universities.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="detail-grid">
+    <div>
+      <div class="panel">
+        <div class="profile-head">
+          <div class="avatar" id="avatar">U</div>
+          <div>
+            <h2 style="margin:0" id="hname">Your Profile</h2>
+            <p style="color:var(--muted);margin:4px 0 0" id="hsub">Fill in your info to personalize your experience.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Personal Info</h2>
+        <form id="pform">
+          <div class="form-row">
+            <div><label>Full Name</label><input name="name" placeholder="Jane Doe" /></div>
+            <div><label>Email</label><input name="email" type="email" placeholder="jane@example.com" /></div>
+          </div>
+          <div class="form-row">
+            <div><label>Country</label><input name="country" placeholder="Kazakhstan" /></div>
+            <div><label>School</label><input name="school" placeholder="Your high school" /></div>
+          </div>
+          <div class="form-row">
+            <div><label>Grade / Year</label>
+              <select name="grade"><option>Grade 9</option><option>Grade 10</option><option>Grade 11 (DP1)</option><option>Grade 12 (DP2)</option><option>Gap year</option></select>
+            </div>
+            <div><label>Intended Major</label><input name="major" placeholder="e.g. Computer Science" /></div>
+          </div>
+          <div class="form-row">
+            <div><label>Predicted IB / GPA</label><input name="ib" placeholder="e.g. 38 / 3.9" /></div>
+            <div><label>SAT / ACT (optional)</label><input name="sat" placeholder="e.g. SAT 1480" /></div>
+          </div>
+          <div>
+            <label>About me / goals</label>
+            <textarea name="about" placeholder="What do you want to study and why?"></textarea>
+          </div>
+          <button class="btn btn-primary mt-2" type="submit">Save Profile</button>
+          <span class="saved-badge" id="badge">✓ Saved!</span>
+        </form>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2>★ Saved Universities</h2>
+        <div class="saved-list" id="saved"></div>
+        <p id="empty" style="color:var(--muted);margin-top:10px;display:none">No universities saved yet. Browse and click "Save" on any university.</p>
+        <a class="btn btn-primary mt-2" style="display:inline-block;margin-top:12px" href="universities.html">Browse Universities</a>
+      </div>
+
+      <div class="panel">
+        <h2>📌 Application Tips</h2>
+        <ul>
+          <li>Start preparing 12–18 months before deadlines.</li>
+          <li>Take standardized tests early so you can retake.</li>
+          <li>Build relationships with teachers for strong recommendations.</li>
+          <li>Showcase depth of involvement, not just breadth.</li>
+          <li>Draft, revise, and rewrite your personal essay multiple times.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div><h4>UniPath</h4><p style="opacity:.85">IB research project — explore universities worldwide.</p></div>
+    <div><h4>Explore</h4><p><a href="universities.html">Universities</a><br><a href="compare.html">Compare</a><br><a href="profile.html">Profile</a></p></div>
+    <div><h4>About</h4><p><a href="about.html">The Project</a></p></div>
+  </div>
+  <div class="copy">© 2026 UniPath</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  const form = document.getElementById('pform');
+  const profile = getProfile();
+  Object.entries(profile).forEach(([k,v])=>{ if(form[k]) form[k].value = v; });
+  updateHeader();
+
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    saveProfile(data);
+    document.getElementById('badge').classList.add('show');
+    setTimeout(()=>document.getElementById('badge').classList.remove('show'), 2000);
+    updateHeader();
+  });
+
+  function updateHeader(){
+    const p = getProfile();
+    if(p.name){
+      document.getElementById('hname').textContent = p.name;
+      document.getElementById('avatar').textContent = p.name.trim().charAt(0).toUpperCase();
+      document.getElementById('hsub').textContent = (p.major? p.major+' · ':'') + (p.school||'');
+    }
+  }
+
+  function renderSaved(){
+    const ids = getSaved();
+    const wrap = document.getElementById('saved');
+    document.getElementById('empty').style.display = ids.length? 'none':'block';
+    wrap.innerHTML = ids.map(id=>{
+      const u = UNIVERSITIES.find(x=>x.id===id); if(!u) return '';
+      return `<div class="saved-item">
+        <a href="university.html?id=${u.id}"><b>${u.name}</b><br><span style="color:var(--muted);font-size:.85rem">${u.city}, ${u.country}</span></a>
+        <button onclick="removeSaved('${u.id}')">Remove</button>
+      </div>`;
+    }).join('');
+  }
+  function removeSaved(id){
+    const s = getSaved().filter(x=>x!==id); setSaved(s); renderSaved();
+  }
+  renderSaved();
+</script>
+</body>
+</html>

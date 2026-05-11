@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare Universities — UniPath</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">U</span> UniPath</a>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="universities.html">Universities</a>
+      <a href="compare.html">Compare</a>
+      <a href="profile.html">Profile</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="detail-hero">
+  <div class="container">
+    <h1>Compare Universities</h1>
+    <p class="sub">Pick up to 4 universities to compare side-by-side.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="filters">
+    <select id="s1"></select>
+    <select id="s2"></select>
+    <select id="s3"></select>
+    <select id="s4"></select>
+  </div>
+  <div class="table-wrap">
+    <table id="cmp"></table>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div><h4>UniPath</h4><p style="opacity:.85">IB research project — explore universities worldwide.</p></div>
+    <div><h4>Explore</h4><p><a href="universities.html">Universities</a><br><a href="compare.html">Compare</a><br><a href="profile.html">Profile</a></p></div>
+    <div><h4>About</h4><p><a href="about.html">The Project</a></p></div>
+  </div>
+  <div class="copy">© 2026 UniPath</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  const sels = ['s1','s2','s3','s4'].map(id=>document.getElementById(id));
+  sels.forEach((sel,i)=>{
+    sel.innerHTML = '<option value="">— select —</option>' + UNIVERSITIES.map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
+    if(i<3) sel.value = UNIVERSITIES[i].id;
+    sel.addEventListener('change', render);
+  });
+
+  function render(){
+    const picks = sels.map(s=>UNIVERSITIES.find(u=>u.id===s.value)).filter(Boolean);
+    const fields = [
+      ['Country', u=>u.country],
+      ['City', u=>u.city],
+      ['World Ranking', u=>'#'+u.ranking],
+      ['Founded', u=>u.founded],
+      ['Acceptance Rate', u=>u.acceptance],
+      ['Tuition', u=>u.tuition],
+      ['Top Score Requirement', u=>Object.entries(u.scores).slice(0,2).map(([k,v])=>k+': '+v).join('<br>')],
+      ['Key Documents', u=>u.documents.slice(0,3).map(d=>'• '+d).join('<br>')],
+    ];
+    let html = '<thead><tr><th>Criteria</th>' + picks.map(u=>`<th>${u.name}</th>`).join('') + '</tr></thead><tbody>';
+    fields.forEach(([label,fn])=>{
+      html += `<tr><td><b>${label}</b></td>` + picks.map(u=>`<td>${fn(u)}</td>`).join('') + '</tr>';
+    });
+    html += '</tbody>';
+    document.getElementById('cmp').innerHTML = html;
+  }
+  render();
+</script>
+</body>
+</html>
